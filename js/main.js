@@ -2,15 +2,28 @@
     "use strict";
 
     // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
-    };
-    spinner();
-    
+   
+// Spinner - Hide loading screen
+(function () {
+    function hideSpinner() {
+        const spinner = document.getElementById('spinner');
+
+        if (spinner) {
+            spinner.classList.remove('show');
+            spinner.style.display = 'none';
+        }
+    }
+
+    if (document.readyState === 'complete') {
+        hideSpinner();
+    } else {
+        window.addEventListener('load', hideSpinner);
+    }
+
+    // Safety fallback
+    setTimeout(hideSpinner, 5000);
+})();
+
     
     // Initiate the wowjs
     new WOW().init();
